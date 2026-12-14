@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <link rel="icon" href="data:,">
+  <title>Neon Drift</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Neon Drift arcade game"></canvas>
+
+    <header class="hud" aria-live="polite">
+      <div class="brand">NEON <b>DRIFT</b></div>
+      <div class="score-block">
+        <span>SCORE</span>
+        <strong id="score">00000</strong>
+      </div>
+      <div class="shield-block">
+        <span>SHIELD</span>
+        <div id="shields" class="shields" aria-label="3 shields">
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+    </header>
+
+    <div id="start-screen" class="overlay">
+      <div class="panel">
+        <p class="eyebrow">A RACING ARCADE</p>
+        <h1>NEON<br><em>DRIFT</em></h1>
+        <p class="tagline">Dodge the grid. Chase the light.</p>
+        <button id="start-button" class="action">START RUN <span>→</span></button>
+        <div class="controls">
+          <span><kbd>WASD</kbd> MOVE</span>
+          <span><kbd>← →</kbd> STEER</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-over" class="overlay hidden">
+      <div class="panel">
+        <p class="eyebrow">RUN ENDED</p>
+        <h2 id="final-score">00000</h2>
+        <p class="tagline">BEST <strong id="best-score">00000</strong></p>
+        <button id="restart-button" class="action">RACE AGAIN <span>↻</span></button>
+      </div>
+    </div>
+
+    <div id="countdown" class="countdown hidden"></div>
+  </main>
+
+  <div class="mobile-controls" aria-label="Touch controls">
+    <button id="left-button" aria-label="Move left">←</button>
+    <button id="right-button" aria-label="Move right">→</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
